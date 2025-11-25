@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 60% 97%;
+    --foreground: 270 15% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 15% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 15% 25%;
+
+    --primary: 270 50% 70%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 60% 85%;
+    --secondary-foreground: 270 15% 25%;
+
+    --muted: 150 40% 92%;
+    --muted-foreground: 270 10% 50%;
+
+    --accent: 150 50% 75%;
+    --accent-foreground: 270 15% 25%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 50% 70%;
+
+    --radius: 1rem;
+
+    --lavender: 270 60% 85%;
+    --lavender-dark: 270 50% 40%;
+    --sky-blue: 200 70% 85%;
+    --sky-blue-dark: 200 50% 40%;
+    --mint-green: 150 60% 85%;
+    --mint-green-dark: 150 50% 40%;
+
+    --gradient-calm: linear-gradient(135deg, hsl(270 60% 85%), hsl(200 70% 85%));
+    --gradient-peaceful: linear-gradient(135deg, hsl(200 70% 85%), hsl(150 60% 85%));
+    --gradient-serene: linear-gradient(135deg, hsl(150 60% 85%), hsl(270 60% 85%));
+
+    --shadow-soft: 0 4px 20px rgba(139, 92, 246, 0.1);
+    --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.2);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 240 30% 8%;
+    --foreground: 270 30% 90%;
+
+    --card: 240 25% 12%;
+    --card-foreground: 270 30% 90%;
+
+    --popover: 240 25% 12%;
+    --popover-foreground: 270 30% 90%;
+
+    --primary: 270 50% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 40% 30%;
+    --secondary-foreground: 270 30% 90%;
+
+    --muted: 240 20% 20%;
+    --muted-foreground: 270 20% 60%;
+
+    --accent: 150 40% 40%;
+    --accent-foreground: 270 30% 90%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 20%;
+    --input: 240 20% 20%;
+    --ring: 270 50% 65%;
+
+    --lavender: 270 50% 40%;
+    --lavender-dark: 270 40% 60%;
+    --sky-blue: 200 50% 40%;
+    --sky-blue-dark: 200 40% 60%;
+    --mint-green: 150 50% 40%;
+    --mint-green-dark: 150 40% 60%;
+
+    --gradient-calm: linear-gradient(135deg, hsl(270 50% 30%), hsl(200 50% 30%));
+    --gradient-peaceful: linear-gradient(135deg, hsl(200 50% 30%), hsl(150 50% 30%));
+    --gradient-serene: linear-gradient(135deg, hsl(150 50% 30%), hsl(270 50% 30%));
+
+    --shadow-soft: 0 4px 20px rgba(139, 92, 246, 0.15);
+    --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins',sans-serif];
+  }
+
+  .gradient-calm {
+    background: var(--gradient-calm);
+  }
+
+  .gradient-peaceful {
+    background: var(--gradient-peaceful);
+  }
+
+  .gradient-serene {
+    background: var(--gradient-serene);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
